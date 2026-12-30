@@ -99,6 +99,19 @@ namespace cs_Arrays{
             input[input.Length - 1] = temp;
         }
 
+        static int[] RotateArrayLeft2(int[] input) {
+            int temp = input[0];
+            int[] ret = (int[])input.Clone();
+            
+
+            for (int i = 0; i < input.Length - 1; i++) {
+                ret[i] = ret[i + 1];
+            }
+            // [2, 3, 4, 5, 6, 6]
+            ret[input.Length - 1] = temp;
+            return ret;
+        }
+
         static void RotateArrayRight(int[] input) {
 
             int temp = input[input.Length - 1];
@@ -108,6 +121,19 @@ namespace cs_Arrays{
             }
             // [1, 1, 2, 3, 4, 5]
             input[0] = temp;
+        }
+
+        static int[] RotateArrayRight2(int[] input) {
+            int[] ret = (int[])input.Clone();
+
+            int temp = input[input.Length - 1];
+
+            for (int i = input.Length - 1; i > 0; i--) {
+                ret[i] = ret[i - 1];
+            }
+            // [1, 1, 2, 3, 4, 5]
+            ret[0] = temp;
+            return ret;
         }
 
         static void Arrays_02_01(){
@@ -155,7 +181,8 @@ namespace cs_Arrays{
             arr = new int[] {1, 2, 3, 5, 8, 13};
             int[] reversedInPlace2 = ReverseInPlace2(arr);
             Console.WriteLine("For Comparison:");
-            Console.WriteLine($"   Same object? {ReferenceEquals(arr, reversedInPlace2)}");
+            Console.WriteLine("   Original Array in arr: {" + string.Join(",", arr) + "}");
+            Console.WriteLine($"   Same object (ReferenceEquals(arr, reversedInPlace2))? {ReferenceEquals(arr, reversedInPlace2)}");
             // Array.ForEach(reversedInPlace2, Console.WriteLine);
             Console.WriteLine("   {" + string.Join(", ", reversedInPlace2) + "}");
             Console.WriteLine("   Modified Array in ReverseInPlace2:");
@@ -166,13 +193,13 @@ namespace cs_Arrays{
             Console.WriteLine("   {" + string.Join(", ", arr) + "}");
             arr = (int[])reversedInPlace2.Clone();
             Console.WriteLine("   Array after assigning reversedInPlace2 to arr:");
-            Console.WriteLine($"   Same object? {ReferenceEquals(arr, reversedInPlace2)}");
+            Console.WriteLine($"   Same object (ReferenceEquals(arr, reversedInPlace2))? {ReferenceEquals(arr, reversedInPlace2)}");
             // Array.ForEach(arr, Console.WriteLine);
             Console.WriteLine("   {" + string.Join(", ", arr) + "}");
-            Console.WriteLine($"   Same values? {arr.SequenceEqual(reversedInPlace2)}");
+            Console.WriteLine($"   Same values (arr.SequenceEqual(reversedInPlace2))? {arr.SequenceEqual(reversedInPlace2)}");
         }
 
-        static void Arrays_02_05(){
+        static void Arrays_02_05(){ 
             int[] arr = {1, 2, 3, 4, 5, 6 };
             Console.WriteLine("Rotate Array Left:");
             RotateArrayLeft(arr);
@@ -180,6 +207,14 @@ namespace cs_Arrays{
 
             Console.WriteLine("Rotate Array Right:");
             RotateArrayRight(arr);
+            Array.ForEach(arr, Console.WriteLine);
+
+            Console.WriteLine("Rotate Array Left functional:");
+            arr = RotateArrayLeft2(arr);
+            Array.ForEach(arr, Console.WriteLine);
+
+            Console.WriteLine("Rotate Array Right functional:");
+            arr = RotateArrayRight2(arr);
             Array.ForEach(arr, Console.WriteLine);
         }
 
